@@ -1,2 +1,58 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#111713"/><meta name="description" content="Interactive OUTPOST handheld radio concept simulator"/><title>OUTPOST — Radio Simulator</title></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111713"><meta name="description" content="OUTPOST handheld radio visual concept simulator">
+<title>OUTPOST | Radio Simulator</title>
+<style>
+:root{color-scheme:dark;--bg:#0b100e;--panel:#151e19;--line:#35443b;--green:#b7e5a1;--muted:#8b9b90;--amber:#f1c56b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#23352a 0,#0b100e 58%);color:#edf4ed;font:15px system-ui,sans-serif;min-height:100vh;padding:24px}
+header{max-width:1050px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:22px;letter-spacing:.22em;margin:0;color:var(--green)}.sub{color:var(--muted);font-size:12px;letter-spacing:.12em}
+main{max-width:1050px;margin:25px auto;display:grid;grid-template-columns:minmax(280px,390px) 1fr;gap:24px;align-items:start}
+.radio{background:linear-gradient(145deg,#303a33,#121a16 65%);border:1px solid #59665d;border-radius:34px;padding:22px;box-shadow:0 24px 70px #000b,inset 0 1px #ffffff22}
+.brand{display:flex;justify-content:space-between;color:#c6d1c8;font-size:11px;letter-spacing:.2em;margin:0 8px 14px}
+.screen{background:#0a1714;border:5px solid #59665d;border-radius:12px;padding:15px;min-height:290px;box-shadow:inset 0 0 28px #000; font-family:ui-monospace,monospace}
+.screenhead{display:flex;justify-content:space-between;color:var(--green);font-size:12px;border-bottom:1px solid #294238;padding-bottom:9px}.freq{text-align:center;font-size:34px;color:#d7f7c9;margin:20px 0 3px}.band{text-align:center;color:var(--muted);font-size:11px}.meters{display:flex;justify-content:space-between;margin-top:25px;color:var(--green);font-size:11px}.meter{height:6px;background:#24372d;margin-top:6px;border-radius:5px;overflow:hidden}.meter i{display:block;background:var(--green);height:100%;width:78%}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}.nav button,.controls button{border:1px solid #526157;background:#202b24;color:#e8f2e8;border-radius:10px;padding:12px 8px;cursor:pointer;font-weight:650}.nav button.active,.nav button:hover,.controls button:hover{background:#344b39;border-color:var(--green);color:var(--green)}
+.controls{display:flex;justify-content:center;gap:12px}.controls button{border-radius:50%;width:54px;height:54px}.ptt{background:#702e27!important;border-color:#b45d50!important}
+.panel{background:#111a15dd;border:1px solid var(--line);border-radius:18px;padding:22px}.panel h2{margin:0 0 8px;color:var(--green);font-size:18px}.panel p{color:#b7c4ba;line-height:1.6}.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}.tile{background:var(--panel);border:1px solid var(--line);padding:15px;border-radius:12px}.tile b{display:block;color:var(--green);font-size:12px;letter-spacing:.1em;margin-bottom:7px}.tile span{font-size:14px}.notice{margin-top:18px;padding:12px;border-left:3px solid var(--amber);background:#2a2417;color:#e8d5a8;font-size:12px;line-height:1.5}
+footer{max-width:1050px;margin:24px auto;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:760px){body{padding:16px}main{grid-template-columns:1fr}.radio{max-width:390px;width:100%;margin:auto}.tiles{grid-template-columns:1fr 1fr}}
+</style></head>
+<body>
+<header><div><h1>OUTPOST</h1><div class="sub">FIELD RADIO // INTERFACE SIMULATOR</div></div><div class="sub">CONCEPT BUILD 0.1</div></header>
+<main>
+<section class="radio" aria-label="Illustrative handheld radio">
+<div class="brand"><b>OUTPOST SYSTEMS</b><span>REV B • CONCEPT</span></div>
+<div class="screen">
+<div class="screenhead"><span id="screenTitle">FIELD STATUS</span><span>● <span id="link">MESH SIM</span></span></div>
+<div class="freq" id="mainValue">146.520</div><div class="band" id="subValue">VHF • MHz • SAMPLE CHANNEL</div>
+<div class="meters"><span>BAT <strong id="battery">86%</strong></span><span>GPS <strong>LOCK</strong></span><span>TX <strong>INHIBIT</strong></span></div><div class="meter"><i></i></div>
+<div style="display:flex;justify-content:space-between;color:#8b9b90;font-size:10px;margin-top:17px"><span>SIMULATED UI ONLY</span><span id="clock">--:--:--</span></div>
+</div>
+<div class="nav" id="nav">
+<button class="active" data-page="status">STATUS</button><button data-page="radio">RADIO</button><button data-page="map">MAP</button><button data-page="messages">MESSAGES</button><button data-page="tools">TOOLS</button><button data-page="settings">SETTINGS</button>
+</div>
+<div class="controls"><button aria-label="Previous channel" id="down">−</button><button class="ptt" id="ptt">PTT</button><button aria-label="Next channel" id="up">+</button></div>
+</section>
+<section class="panel"><h2 id="heading">Field overview</h2><p id="description">A visual preview of the planned OUTPOST handheld radio interface. Use the controls to explore the concept screens.</p>
+<div class="tiles" id="tiles"><div class="tile"><b>POWER</b><span>86% • ESTIMATED</span></div><div class="tile"><b>NETWORK</b><span>Mesh standby</span></div><div class="tile"><b>POSITION</b><span>GPS simulated lock</span></div><div class="tile"><b>TRANSMIT</b><span>Disabled in simulator</span></div></div>
+<div class="notice"><b>NOT AN EXACT OR FINAL PRODUCT RENDER.</b> Enclosure proportions, controls, screen graphics, labels and behavior are illustrative and may change. This simulator does not control hardware, transmit RF, provide navigation, or perform emergency functions.</div>
+</section></main>
+<footer>OUTPOST visual concept simulator • Sample values only • Engineering validation required</footer>
+<script>
+const pages={
+status:{title:"FIELD STATUS",heading:"Field overview",desc:"A visual preview of the planned OUTPOST handheld radio interface. Use the controls to explore the concept screens.",value:"146.520",sub:"VHF • MHz • SAMPLE CHANNEL",tiles:[["POWER","86% • ESTIMATED"],["NETWORK","Mesh standby"],["POSITION","GPS simulated lock"],["TRANSMIT","Disabled in simulator"]]},
+radio:{title:"RADIO CONTROL",heading:"Radio screen",desc:"Illustrative dual-band control layout. Frequency and channel values are placeholders, not validated operating settings.",value:"435.000",sub:"UHF • MHz • SAMPLE CHANNEL",tiles:[["VFO A","146.520 MHz"],["VFO B","435.000 MHz"],["MODE","FM • CONCEPT"],["TX STATE","Hardware lockout • OFF"]]},
+map:{title:"OFFLINE MAP",heading:"Mapping concept",desc:"A placeholder map view for a future offline mapping feature. No map tiles or live position are loaded.",value:"GPS READY",sub:"POSITION DATA IS SIMULATED",tiles:[["LATITUDE","41.2380° N • SAMPLE"],["LONGITUDE","85.8530° W • SAMPLE"],["MAP DATA","Not connected"],["TRACK","Demo only"]]},
+messages:{title:"FIELD MESSAGES",heading:"Messaging concept",desc:"Example local/mesh message interface. Messages are not sent to a network or another device.",value:"3 MESSAGES",sub:"LOCAL DEMO INBOX",tiles:[["TEAM","Ridge team • Sample"],["STATUS","Check-in received"],["QUEUE","1 draft message"],["LINK","Simulation only"]]},
+tools:{title:"FIELD TOOLS",heading:"Field utilities",desc:"Concept landing page for field tools. All readings are example values.",value:"TOOLS",sub:"FIELD UTILITY SUITE",tiles:[["COMPASS","Heading 084° • sample"],["ALTITUDE","912 ft • sample"],["POWER","Battery estimate"],["LOG","Local demo only"]]},
+settings:{title:"SYSTEM SETTINGS",heading:"Settings concept",desc:"Illustrative configuration screen. Changes here do not program or communicate with physical radio hardware.",value:"REV B",sub:"SIMULATOR CONFIGURATION",tiles:[["DISPLAY","High contrast"],["AUDIO","Demo profile"],["NETWORK","Offline"],["FIRMWARE","Concept only"]]}
+};
+function show(key){const p=pages[key];document.getElementById("screenTitle").textContent=p.title;document.getElementById("heading").textContent=p.heading;document.getElementById("description").textContent=p.desc;document.getElementById("mainValue").textContent=p.value;document.getElementById("subValue").textContent=p.sub;document.getElementById("tiles").innerHTML=p.tiles.map(t=>'<div class="tile"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>').join("");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===key))}
+document.getElementById("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(b)show(b.dataset.page)});
+let channel=0;const channels=["146.520","146.550","147.000","435.000","446.000"];function step(d){channel=(channel+d+channels.length)%channels.length;document.getElementById("mainValue").textContent=channels[channel];document.getElementById("subValue").textContent="SAMPLE CHANNEL • NOT A TX PRESET"}
+document.getElementById("up").onclick=()=>step(1);document.getElementById("down").onclick=()=>step(-1);
+document.getElementById("ptt").onclick=()=>{const l=document.getElementById("link");l.textContent="TX LOCKED";setTimeout(()=>l.textContent="MESH SIM",1200)};
+document.getElementById("clock").textContent=new Date().toLocaleTimeString();
+</script></body></html>
