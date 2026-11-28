@@ -2,6 +2,8 @@
 
 An interactive visual concept simulator for the planned OUTPOST handheld radio.
 
+> **HIGHLY INACCURATE RIGHT NOW — EARLY CONCEPT ONLY.** This simulator is not an accurate representation of a validated OUTPOST device. The enclosure, dimensions, physical controls, display, startup sequence, radio behavior, and feature set are provisional illustrations and may change substantially as engineering progresses.
+>
 > **CONCEPT ONLY — NOT AN EXACT OR FINAL PRODUCT RENDER.** The enclosure proportions, button placement, screen graphics, labels, colors, and behavior are illustrative. Final industrial design, dimensions, RF layout, electrical design, firmware, and feature availability remain subject to engineering validation and may change.
 
 ## Run in GitHub Codespaces
