@@ -24,6 +24,17 @@ The simulator should reflect the main project's documented design direction and 
 
 For the product description, GPS and offline-map requirements, radio architecture, safety rules, and current engineering status, start with the **[main OUTPOST README](https://github.com/Unstable-Python/OUTPOST/blob/main/README.md)**.
 
+## Navigation, trail driving, and companion-follow concepts
+
+The simulator includes illustrative controls for breadcrumb recording and location sharing. The planned OUTPOST navigation feature set also includes:
+
+- **Breadcrumbs:** record and review a timestamped route trail, with pause/resume and clear track state.
+- **4WD / Off-road profile:** emphasize trail navigation, heading, speed, distance, GPS quality, battery reserve, and offline-map coverage.
+- **Companion Follow:** display a selected companion's explicitly shared, timestamped location during a group trip. This is not passive detection of nearby people; proximity alone cannot establish that someone is following you.
+- **Consent-based sharing:** sharing is visibly enabled, limited to selected recipients, and can be stopped by the person sharing.
+
+Any controls or companion states shown in this simulator are demonstrations only. They do not record actual GPS tracks, pair with another device, detect people, or transmit location data.
+
 ## What is simulated
 
 - A rugged handheld-radio front panel and display
